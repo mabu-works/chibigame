@@ -13,14 +13,14 @@
     <link rel="icon" type="image/png" href="icons/icon-192.png" />
     <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <script>
-      // 保存済みテーマを描画前に反映し、ちらつきを防ぐ
+      // 🌙 保存済みテーマを描画前に反映し、ちらつきを防ぐ
       try {
         var savedTheme = localStorage.getItem("chibigame-theme");
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.setAttribute("data-theme", savedTheme);
         }
       } catch (e) {
-        /* テーマ保存が使えない環境ではダークを既定にする */
+        /* ⚠️ テーマ保存が使えない環境ではダークを既定にする */
       }
     </script>
     <link rel="stylesheet" href="css/style.css" />
@@ -46,7 +46,7 @@
     </header>
 
     <main id="main">
-      <!-- トップ（ゲーム選択） -->
+      <!-- 🏠 トップ（ゲーム選択） -->
       <section id="screen-home" class="screen" aria-label="ゲーム選択">
         <div class="game-grid">
           <article class="card game-card">
@@ -80,7 +80,7 @@
         </div>
       </section>
 
-      <!-- 反射神経テスト -->
+      <!-- ⚡ 反射神経テスト -->
       <section id="screen-reaction" class="screen hidden" aria-labelledby="reaction-heading">
         <div class="card">
           <h2 id="reaction-heading">反射神経テスト</h2>
@@ -106,7 +106,7 @@
         </div>
       </section>
 
-      <!-- 色違い当て -->
+      <!-- 🎨 色違い当て -->
       <section id="screen-color" class="screen hidden" aria-labelledby="color-heading">
         <div class="card">
           <h2 id="color-heading">色違い当て</h2>
@@ -126,7 +126,7 @@
         </div>
       </section>
 
-      <!-- 数字記憶 -->
+      <!-- 🔢 数字記憶 -->
       <section id="screen-memory" class="screen hidden" aria-labelledby="memory-heading">
         <div class="card">
           <h2 id="memory-heading">数字記憶</h2>
@@ -174,7 +174,7 @@
     <script src="js/game-core.js"></script>
     <script src="js/app.js"></script>
     <script>
-      // Service Worker を登録する
+      // 📦 Service Worker を登録する
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("sw.js").catch(() => {});

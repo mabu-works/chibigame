@@ -1,10 +1,10 @@
 /* ============================================================
-   ちびゲーム広場 スタイル（モバイルファースト / ダーク基調＋ライト切替）
-   構成: 1. デザイントークン / 2. ベース / 3. レイアウト
-         4. コンポーネント / 5. ゲーム別
+   🎨 ちびゲーム広場 スタイル（モバイルファースト / ダーク基調＋ライト切替）
+   構成: デザイントークン / ベース / レイアウト
+         コンポーネント / ゲーム別
    ============================================================ */
 
-/* ---------- 1. デザイントークン（既定はダーク） ---------- */
+/* ---------- 🎨 デザイントークン（既定はダーク） ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -14,13 +14,13 @@
   --muted: #9db1c7;
   --accent: #6a8dff;
   --accent-2: #2dd4bf;
-  /* 主要ボタン背景専用（白文字とのコントラスト 4.5:1 以上を確保する濃色グラデーション） */
+  /* 📏 主要ボタン背景専用（白文字とのコントラスト 4.5:1 以上を確保する濃色グラデーション） */
   --primary-bg: #3457c9;
   --primary-bg-2: #0f766e;
   --good: #34c759;
   --bad: #ff6b6b;
   --stage-wait: #b91c1c;
-  /* 白文字とのコントラスト 5.02:1 を確保するため両テーマ共通で濃い緑にする */
+  /* 📏 白文字とのコントラスト 5.02:1 を確保するため両テーマ共通で濃い緑にする */
   --stage-go: #15803d;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --bar-bg: rgba(10, 15, 28, 0.82);
@@ -28,7 +28,7 @@
   --radius: 18px;
   color-scheme: dark;
 }
-/* ライトテーマ */
+/* 🌞 ライトテーマ */
 :root[data-theme="light"] {
   --bg: #f3f5fa;
   --panel: #ffffff;
@@ -36,7 +36,7 @@
   --border: #d5dfec;
   --text: #17263e;
   --muted: #5b6f88;
-  /* パネル背景とのコントラスト 4.5:1 以上を確保するため濃い赤にする */
+  /* 📏 パネル背景とのコントラスト 4.5:1 以上を確保するため濃い赤にする */
   --bad: #b91c1c;
   --shadow: 0 8px 24px rgba(30, 50, 90, 0.1);
   --bar-bg: rgba(243, 245, 250, 0.88);
@@ -44,7 +44,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -72,7 +72,7 @@ body {
   outline-offset: 2px;
 }
 
-/* スキップリンク */
+/* 🔗 スキップリンク */
 .skip-link {
   position: absolute;
   left: 12px;
@@ -90,7 +90,7 @@ body {
   top: 10px;
 }
 
-/* モーションを抑える設定では遷移を無効化する */
+/* ♿ モーションを抑える設定では遷移を無効化する */
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .skip-link {
@@ -101,7 +101,7 @@ body {
   }
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 main {
   max-width: 640px;
   margin: 0 auto;
@@ -115,8 +115,8 @@ main {
   gap: 1rem;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* 固定トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🧭 固定トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -156,7 +156,7 @@ main {
   flex: none;
 }
 
-/* ヘッダー（ヒーロー） */
+/* 🏠 ヘッダー（ヒーロー） */
 .site-header {
   text-align: center;
 }
@@ -191,7 +191,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* フッター（ブランド＋説明＋ナビ） */
+/* 📄 フッター（ブランド＋説明＋ナビ） */
 .site-footer {
   text-align: center;
   color: var(--muted);
@@ -230,7 +230,7 @@ main {
   text-decoration: underline;
 }
 
-/* カードと共通パーツ */
+/* 🃏 カードと共通パーツ */
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -286,7 +286,7 @@ main {
   margin-top: 1rem;
 }
 
-/* ボタン */
+/* 🔘 ボタン */
 .btn {
   display: inline-block;
   border: 1px solid var(--border);
@@ -326,8 +326,8 @@ main {
   background: transparent;
 }
 
-/* ---------- 5. ゲーム別 ---------- */
-/* 反射神経テスト */
+/* ---------- 🎮 ゲーム別 ---------- */
+/* ⚡ 反射神経テスト */
 .rx-stage {
   border-radius: 16px;
   min-height: 240px;
@@ -373,7 +373,7 @@ main {
   color: var(--bad);
 }
 
-/* 色違い当て */
+/* 🎨 色違い当て */
 .col-grid {
   display: grid;
   gap: 6px;
@@ -398,7 +398,7 @@ main {
   outline: 4px solid var(--bad);
 }
 
-/* 数字記憶 */
+/* 🔢 数字記憶 */
 .mem-stage {
   border: 2px dashed var(--border);
   border-radius: 16px;
