@@ -2,7 +2,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 1.1.0 |
 | 状態 | 公開中 |
 | 稼働先 | Vercel（Web版）／ Windows アプリは GitHub Releases |
 | 実装 | 素の HTML / CSS / JavaScript（ビルド不要の静的サイト）＋ Windows 版（.NET 8 / WinForms） |
@@ -43,11 +43,11 @@
 ## 📋 技術メモ
 
 - 素の HTML/CSS/JS のみ。外部リソース・ライブラリ不使用、フォントはシステムの日本語フォントスタック。
-- ルール計算（難易度・集計・判定）は `js/game-core.js` に分離し、Node の単体テスト（`npm test`）で検証します。`app.js` は画面の配線だけを担当します。
+- ルール計算（難易度・集計・判定）は `js/game-core.js` に分離し、Node の単体テスト（`npm test`）で検証します。`js/app.js` は画面の配線だけを担当します。
 - 反射神経の計測は `performance.now()` ベース。タップは `pointerdown` で受けて遅延を最小化しています。
 - 色違い当ての色は HSL で生成し、難易度は明度差（ΔL）を段階的に縮小して調整します。
 - テーマはダーク基調で、トップバーのボタンからライトへ切り替えできます（保存キー `chibigame-theme`）。
-- PWA 対応: `manifest.webmanifest` と Service Worker（`sw.js`、キャッシュ名 `chibigame-v1`、同一オリジンGETをキャッシュ）でオフラインでも動作し、ホーム画面に追加できます。
+- PWA 対応: `manifest.webmanifest` と Service Worker（`sw.js`、キャッシュ名 `chibigame-v2`、同一オリジンGETをキャッシュ）でオフラインでも動作し、ホーム画面に追加できます。
 
 ### スコア保存
 
@@ -60,8 +60,8 @@
 
 ```
 index.html            画面（トップ／各ゲーム）
-style.css             スタイル（モバイルファースト、ダーク基調＋ライト切替）
-app.js                画面の配線（3ゲームの操作・表示）
+css/style.css         スタイル（モバイルファースト、ダーク基調＋ライト切替）
+js/app.js             画面の配線（3ゲームの操作・表示）
 js/game-core.js       ルール計算の中核（DOM 非依存、テスト対象）
 test/                 ロジック中核の単体テスト（node:test）
 sw.js                 Service Worker

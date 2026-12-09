@@ -11,7 +11,8 @@ const Core = require("../js/game-core.js");
 function seededRng(seed) {
   let a = seed >>> 0;
   return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -69,7 +70,7 @@ test("BEST_KEYS: 保存キーは旧実装と同一", () => {
     reactionAvg: "chibigame_best_reaction_avg",
     reaction: "chibigame_best_reaction",
     color: "chibigame_best_color",
-    memory: "chibigame_best_memory"
+    memory: "chibigame_best_memory",
   });
   assert.equal(Core.THEME_KEY, "chibigame-theme");
 });
@@ -78,7 +79,10 @@ test("BEST_KEYS: 保存キーは旧実装と同一", () => {
 // ⚡ 反射神経テスト
 // ----------------------------------------
 test("reactionWaitMs: 1.2〜5.0秒の範囲に収まる", () => {
-  assert.equal(Core.reactionWaitMs(() => 0), 1200);
+  assert.equal(
+    Core.reactionWaitMs(() => 0),
+    1200,
+  );
   const nearTop = Core.reactionWaitMs(() => 0.999999);
   assert.ok(nearTop >= 1200 && nearTop < 5000, `got ${nearTop}`);
   const rng = seededRng(42);
@@ -194,8 +198,14 @@ test("makeDigitString: 指定桁数の数字だけの文字列を作る", () => 
 });
 
 test("makeDigitString: 乱数が 0 なら先頭も 0 になる（旧実装どおり）", () => {
-  assert.equal(Core.makeDigitString(4, () => 0), "0000");
-  assert.equal(Core.makeDigitString(3, () => 0.999), "999");
+  assert.equal(
+    Core.makeDigitString(4, () => 0),
+    "0000",
+  );
+  assert.equal(
+    Core.makeDigitString(3, () => 0.999),
+    "999",
+  );
 });
 
 test("judgeMemory: 前後の空白を無視して完全一致で判定", () => {
